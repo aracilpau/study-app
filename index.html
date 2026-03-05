@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app">
+        <div class="top-bar">
+            <nav class="tabs">
+                <button class="tab active" data-section="timer">Timer</button>
+                <button class="tab" data-section="calendar">Calendario</button>
+            </nav>
+            <button class="palette-btn" id="btn-palette" title="Cambiar paleta">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                    <path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10a2.5 2.5 0 0 0 2.5-2.5c0-.61-.23-1.21-.64-1.67A.528.528 0 0 1 14.25 17c.28 0 .5.22.5.5 0 .67.56 1.5 1.25 1.5C19.55 19 22 15.87 22 12c0-5.52-4.48-10-10-10zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- TIMER + TODO -->
+        <section id="timer" class="section active">
+            <div class="timer-layout">
+                <div class="timer-container">
+                    <div class="timer-display">
+                        <svg class="progress-ring" viewBox="0 0 200 200">
+                            <circle class="progress-ring__bg" cx="100" cy="100" r="90"/>
+                            <circle class="progress-ring__circle" cx="100" cy="100" r="90"/>
+                        </svg>
+                        <div class="timer-text">
+                            <span class="timer-phase">Estudio</span>
+                            <span class="timer-time" id="timer-time">50:00</span>
+                            <span class="timer-cycle" id="timer-cycle">Ciclo 1/4</span>
+                        </div>
+                    </div>
+
+                    <div class="timer-controls">
+                        <button id="btn-play" class="btn btn-primary" title="Play/Pause">&#9654;</button>
+                        <button id="btn-skip" class="btn" title="Saltar fase">&#9197;</button>
+                        <button id="btn-reset" class="btn" title="Reset">&#8634;</button>
+                    </div>
+
+                    <div class="timer-settings">
+                        <h3>Configuraci&oacute;n</h3>
+                        <div class="setting">
+                            <label for="timer-subject">Estudiando</label>
+                            <div class="subject-input-wrap">
+                                <input type="text" id="timer-subject" list="subject-suggestions" placeholder="Asignatura o tarea...">
+                                <datalist id="subject-suggestions">
+                                </datalist>
+                            </div>
+                        </div>
+                        <div class="setting">
+                            <label for="study-min">Estudio (min)</label>
+                            <input type="number" id="study-min" value="50" min="1" max="120">
+                        </div>
+                        <div class="setting">
+                            <label for="break-min">Descanso (min)</label>
+                            <input type="number" id="break-min" value="10" min="1" max="60">
+                        </div>
+                        <div class="setting">
+                            <label for="cycles">Ciclos</label>
+                            <input type="number" id="cycles" value="4" min="1" max="20">
+                        </div>
+                    </div>
+
+                    <div class="study-log" id="study-log">
+                        <h3>Horas dedicadas</h3>
+                        <div class="log-list" id="log-list"></div>
+                    </div>
+                </div>
+
+                <!-- TO-DO LIST -->
+                <div class="todo-panel">
+                    <h3>Tareas pendientes</h3>
+                    <form class="todo-form" id="todo-form">
+                        <input type="text" id="todo-text" placeholder="Nueva tarea..." required>
+                        <input type="date" id="todo-date" required>
+                        <button type="submit" class="btn btn-primary btn-sm">A&ntilde;adir</button>
+                    </form>
+                    <div class="todo-list" id="todo-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALENDARIO -->
+        <section id="calendar" class="section">
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button id="prev-nav" class="btn">&larr;</button>
+                    <h2 id="calendar-title">Marzo 2026</h2>
+                    <button id="next-nav" class="btn">&rarr;</button>
+                </div>
+
+                <div class="view-toggle">
+                    <button class="btn btn-sm active" id="btn-monthly">Mensual</button>
+                    <button class="btn btn-sm" id="btn-weekly">Semanal</button>
+                </div>
+
+                <!-- VISTA MENSUAL -->
+                <div class="calendar-grid active" id="monthly-view">
+                    <div class="day-name">Lun</div>
+                    <div class="day-name">Mar</div>
+                    <div class="day-name">Mi&eacute;</div>
+                    <div class="day-name">Jue</div>
+                    <div class="day-name">Vie</div>
+                    <div class="day-name">S&aacute;b</div>
+                    <div class="day-name">Dom</div>
+                    <div id="calendar-days"></div>
+                </div>
+
+                <!-- VISTA SEMANAL -->
+                <div class="weekly-view" id="weekly-view">
+                    <div class="week-nav">
+                        <span id="week-range"></span>
+                    </div>
+                    <div class="week-grid" id="week-grid"></div>
+                </div>
+
+                <div class="calendar-actions">
+                    <button id="btn-import" class="btn">Importar JSON</button>
+                    <button id="btn-export" class="btn">Exportar JSON</button>
+                    <input type="file" id="import-file" accept=".json" hidden>
+                </div>
+            </div>
+        </section>
+
+        <!-- ESTADISTICAS -->
+        <section id="stats" class="section">
+            <div class="stats-container">
+                <div class="stats-header">
+                    <button class="btn" id="stats-prev">&larr;</button>
+                    <h2 id="stats-week-title">Semana</h2>
+                    <button class="btn" id="stats-next">&rarr;</button>
+                </div>
+
+                <div class="stats-filter">
+                    <label>Asignatura / Actividad:</label>
+                    <select id="stats-subject">
+                        <option value="__all__">Todas</option>
+                    </select>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-bars" id="chart-bars"></div>
+                    <div class="chart-labels" id="chart-labels"></div>
+                </div>
+
+                <div class="stats-averages" id="stats-averages">
+                    <h3>Media semanal por asignatura</h3>
+                    <div class="avg-list" id="avg-list"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- BOTON SONIDO FLOTANTE -->
+    <button class="sound-fab" id="btn-sound-fab" title="Sonidos ambiente">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+            <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
+        </svg>
+    </button>
+
+    <!-- PANEL SONIDOS -->
+    <div class="sound-panel hidden" id="sound-panel">
+        <div class="sound-panel-header">
+            <h3>Sonidos ambiente</h3>
+            <button class="modal-close" id="sound-panel-close">&times;</button>
+        </div>
+        <div class="sound-grid" id="sound-grid"></div>
+    </div>
+
+    <!-- BOTON STATS FLOTANTE -->
+    <button class="stats-fab" id="btn-stats-fab" title="Estad&iacute;sticas">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+            <path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/>
+        </svg>
+    </button>
+
+    <!-- DROPDOWN PALETAS -->
+    <div class="palette-dropdown hidden" id="palette-dropdown">
+        <div class="palette-dropdown-content">
+            <h3>Elegir paleta</h3>
+            <div class="palette-list" id="palette-list"></div>
+        </div>
+    </div>
+
+    <!-- MODAL EVENTO -->
+    <div id="event-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Eventos</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div id="event-list" class="event-list"></div>
+            <form id="event-form">
+                <h4>Nuevo evento</h4>
+                <input type="text" id="evt-title" placeholder="T&iacute;tulo" required>
+                <input type="time" id="evt-time">
+                <select id="evt-type">
+                    <option value="clase">Clase</option>
+                    <option value="entrega">Entrega</option>
+                    <option value="examen">Examen</option>
+                    <option value="recordatorio">Recordatorio</option>
+                    <option value="otro">Otro</option>
+                </select>
+                <select id="evt-color">
+                    <option value="#81c784">Verde</option>
+                    <option value="#4fc3f7">Azul</option>
+                    <option value="#ffb74d">Naranja</option>
+                    <option value="#e57373">Rojo</option>
+                    <option value="#ba68c8">Morado</option>
+                </select>
+                <button type="submit" class="btn btn-primary">A&ntilde;adir</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/sounds.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/todo.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/stats.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
